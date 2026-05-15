@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:-apple-system, Arial;
+}
+
+/* ❌ تم حذف الخلفية السودا نهائيًا */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:transparent;   /* أو ممكن #f5f5f5 لو عايزة لون خفيف */
+}
+
+/* 📱 PHONE */
+.phone{
+    width:300px;
+    height:620px;
+    border-radius:50px;
+    overflow:hidden;
+    position:relative;
+    border:10px solid #0f0f0f;
+
+    background-image:url("https://i.pinimg.com/564x/09/ec/88/09ec88d796bef29ce419c27b6854f71d.jpg");
+    background-size:cover;
+    background-position:center;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.35),
+        inset 0 0 0 2px rgba(255,255,255,0.05);
+}
+
+/* 🔒 LOCK */
+.lock{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+}
+
+#pass{
+    margin-top:18px;
+    width:140px;
+    padding:11px;
+    border-radius:14px;
+    border:none;
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    color:white;
+}
+
+button{
+    margin-top:12px;
+    padding:9px 22px;
+    border:none;
+    border-radius:25px;
+    background:#007aff;
+    color:white;
+    cursor:pointer;
+}
+
+/* 📱 HOME */
+.home{
+    display:none;
+    width:100%;
+    height:100%;
+    padding:60px 18px 110px;
+}
+
+.apps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    text-align:center;
+}
+
+.app{
+    color:white;
+    font-size:10px;
+    cursor:pointer;
+}
+
+.icon{
+    width:56px;
+    height:56px;
+    margin:auto;
+    margin-bottom:5px;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+}
+
+/* colors */
+.camera{background:#8e8e93;}
+.photos{background:linear-gradient(45deg,#ff2d55,#ff9500,#34c759);}
+.calendar{background:#fff;color:black;}
+.facetime{background:#34c759;}
+.weather{background:#0a84ff;}
+.maps{background:#ff3b30;}
+.clock{background:#1c1c1e;color:white;}
+.mail{background:#5ac8fa;}
+
+/* 📦 APP SCREEN */
+.appScreen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    text-align:center;
+    color:white;
+}
+
+/* APP BOX */
+.appBox{
+    width:85%;
+    height:68%;
+    border-radius:26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* BIG ICON */
+.appIconBig{
+    width:80px;
+    height:80px;
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:38px;
+    margin-bottom:12px;
+}
+
+/* NAME */
+.appName{
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+/* SUB */
+.sub{
+    font-size:12px;
+    opacity:0.7;
+}
+
+/* BACK */
+.backBtn{
+    margin-top:18px;
+    padding:9px 20px;
+    background:white;
+    color:black;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- LOCK -->
+<div class="lock" id="lock">
+
+    <h2>Enter Password</h2>
+
+    <input id="pass" type="password" maxlength="4">
+
+    <button onclick="openPhone()">OK</button>
+
+</div>
+
+<!-- HOME -->
+<div class="home" id="home">
+
+    <div class="apps">
+
+        <div class="app" onclick="openApp('Camera','camera','📷')">
+            <div class="icon camera">📷</div>Camera
+        </div>
+
+        <div class="app" onclick="openApp('Photos','photos','🖼️')">
+            <div class="icon photos">🖼️</div>Photos
+        </div>
+
+        <div class="app" onclick="openApp('Calendar','calendar','31')">
+            <div class="icon calendar">31</div>Calendar
+        </div>
+
+        <div class="app" onclick="openApp('FaceTime','facetime','📹')">
+            <div class="icon facetime">📹</div>FaceTime
+        </div>
+
+        <div class="app" onclick="openApp('Weather','weather','☁️')">
+            <div class="icon weather">☁️</div>Weather
+        </div>
+
+        <div class="app" onclick="openApp('Maps','maps','🗺️')">
+            <div class="icon maps">🗺️</div>Maps
+        </div>
+
+        <div class="app" onclick="openApp('Clock','clock','⏰')">
+            <div class="icon clock">⏰</div>Clock
+        </div>
+
+        <div class="app" onclick="openApp('Mail','mail','✉️')">
+            <div class="icon mail">✉️</div>Mail
+        </div>
+
+    </div>
+
+</div>
+
+<!-- APP SCREEN -->
+<div class="appScreen" id="appScreen">
+
+    <div class="appBox" id="appBox"></div>
+
+    <div class="backBtn" onclick="closeApp()">رجوع</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openPhone(){
+    let pass = document.getElementById("pass").value;
+
+    if(pass.length === 4){
+        document.getElementById("lock").style.display="none";
+        document.getElementById("home").style.display="block";
+    }
+}
+
+function openApp(name,type,icon){
+
+    let box = document.getElementById("appBox");
+    let screen = document.getElementById("appScreen");
+
+    screen.style.display="flex";
+
+    box.innerHTML = `
+        <div class="appIconBig">${icon}</div>
+        <div class="appName">${name}</div>
+        <div class="sub">Application Screen</div>
+    `;
+
+    if(type==="camera") box.style.background="#8e8e93";
+    if(type==="photos") box.style.background="linear-gradient(45deg,#ff2d55,#ff9500,#34c759)";
+    if(type==="calendar") box.style.background="#ffffff";
+    if(type==="facetime") box.style.background="#34c759";
+    if(type==="weather") box.style.background="#0a84ff";
+    if(type==="maps") box.style.background="#ff3b30";
+    if(type==="clock") box.style.background="#1c1c1e";
+    if(type==="mail") box.style.background="#5ac8fa";
+}
+
+function closeApp(){
+    document.getElementById("appScreen").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
